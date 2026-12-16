@@ -4,9 +4,10 @@ on:
   push:
     branches:
       - main # Change to 'master' if that is your default branch
+  workflow_dispatch: # Lets you manually click "Run workflow" in the Actions tab
 
 permissions:
-  contents: write # Required so git push works without permission errors
+  contents: write
 
 jobs:
   build:
