@@ -3,8 +3,8 @@ name: Generate Podcast Feed
 on:
   push:
     branches:
-      - main # Change to 'master' if that is your default branch
-  workflow_dispatch: # Lets you manually click "Run workflow" in the Actions tab
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
+        with:
+          ref: main # Forces checkout of the branch head instead of the failing commit SHA
 
       - name: Setup Python
         uses: actions/setup-python@v5
