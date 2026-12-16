@@ -1,27 +1,37 @@
 name: Generate Podcast Feed
-on : [push]
+
+on:
+  push:
+    branches:
+      - main # Change to 'master' if that is your default branch
+
+permissions:
+  contents: write # Required so git push works without permission errors
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
+
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: "3.14"
+
       - name: Install Deps
-        run : |
-          pyhton -m pip install --upgrade pip
+        run: |
+          python -m pip install --upgrade pip
           pip install pyyaml
+
       - name: Run Feed Generator
-        run: pyhton feed.py
+        run: python feed.py
+
       - name: Push Repo
         run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@github.com"
           git add .
-          git commit -m "New Updates in Podcast"
+          git diff-index --quiet HEAD || git commit -m "New Updates in Podcast [skip ci]"
           git push
-          
-        
